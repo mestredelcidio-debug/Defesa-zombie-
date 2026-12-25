@@ -3,9 +3,6 @@ name: Extract uploaded game ZIP
 on:
   push:
     branches: [main]
-    paths:
-      - 'bastiao-azul-10613024-4ddb-4c92-a8de-c1c0fc4720e0.zip'
-      - '.github/workflows/extract-zip.yml'
 
 permissions:
   contents: write
@@ -26,7 +23,8 @@ jobs:
 
           archive = Path("bastiao-azul-10613024-4ddb-4c92-a8de-c1c0fc4720e0.zip")
           if not archive.exists():
-              raise SystemExit("ZIP not found")
+              print("No ZIP to extract; nothing to do.")
+              raise SystemExit(0)
 
           temp = Path("_zip_extracted")
           if temp.exists():
